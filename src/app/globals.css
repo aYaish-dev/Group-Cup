@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+:root {
+  --background: #020617;
+  --surface: #101416;
+  --surface-lowest: #0b0f11;
+  --surface-low: #181c1f;
+  --surface-container: #1c2023;
+  --surface-high: #262b2d;
+  --surface-highest: #313538;
+  --on-surface: #e0e3e6;
+  --on-surface-variant: #bec8ce;
+  --text-high: #f8fafc;
+  --text-medium: #94a3b8;
+  --primary: #c5eaff;
+  --primary-container: #7dd3fc;
+  --primary-dim: #7bd1fa;
+  --on-primary: #003547;
+  --border: #1e293b;
+  --outline: #899298;
+  --outline-variant: #3f484e;
+  --tertiary: #ffdfba;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-lowest: var(--surface-lowest);
+  --color-surface-low: var(--surface-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-high: var(--surface-high);
+  --color-surface-highest: var(--surface-highest);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-text-high: var(--text-high);
+  --color-text-medium: var(--text-medium);
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+  --color-primary-dim: var(--primary-dim);
+  --color-on-primary: var(--on-primary);
+  --color-border: var(--border);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-tertiary: var(--tertiary);
+  --font-sans: var(--font-inter);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  width: 100%;
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  overscroll-behavior: none;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary-container);
+  outline-offset: 3px;
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "liga";
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.glass-card {
+  border: 1px solid rgba(63, 72, 78, 0.5);
+  background: rgba(15, 23, 42, 0.66);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(12px);
+}
+
+.ambient-page::before,
+.ambient-page::after {
+  position: fixed;
+  z-index: 0;
+  width: 20rem;
+  height: 20rem;
+  border-radius: 9999px;
+  background: rgba(125, 211, 252, 0.08);
+  filter: blur(100px);
+  content: "";
+  pointer-events: none;
+}
+
+.ambient-page::before {
+  top: 4rem;
+  right: -10rem;
+}
+
+.ambient-page::after {
+  bottom: 18rem;
+  left: -12rem;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes soft-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes sweep {
+  0% { transform: translateX(140%); }
+  100% { transform: translateX(-240%); }
+}
+
+.soft-pulse {
+  animation: soft-pulse 2s ease-in-out infinite;
+}
+
+.sweep {
+  animation: sweep 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
